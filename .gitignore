@@ -1,0 +1,9 @@
+node_modules
+build
+*.iml
+/index.html
+/main.*.js
+/main.*.css
+/imgs
+.idea/
+

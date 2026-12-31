@@ -1,0 +1,260 @@
+.about__content {
+  justify-content: center;
+  align-items: center;
+}
+
+.profile {
+  width: 100%;
+}
+
+.orb-visual {
+  --orbit-radius: 188px;
+  position: relative;
+  height: 560px;
+  width: 560px;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 3.2rem;
+}
+
+.orb-backdrop {
+  position: absolute;
+  inset: 48px 10px 36px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(81, 162, 233, 0.22), transparent 62%),
+    radial-gradient(ellipse at 60% 60%, rgba(255, 77, 90, 0.16), transparent 58%);
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse, #000 28%, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 28%, transparent 72%);
+  z-index: 0;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+.orb-halo {
+  position: absolute;
+  inset: 36px;
+  background: radial-gradient(ellipse, rgba(81, 162, 233, 0.2), transparent 66%);
+  filter: blur(16px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.orb-stage {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.orb-emblem {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  z-index: 3;
+  animation: orbBrandFloat 8s ease-in-out infinite;
+}
+
+.orb-emblem .profilepic {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff4d5a;
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.55),
+    0 0 0 8px rgba(81, 162, 233, 0.16);
+}
+
+.orb-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(81, 162, 233, 0.2);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.orb-ring-one {
+  width: 430px;
+  height: 310px;
+  transform: translate(-50%, -50%) rotate(-20deg);
+}
+
+.orb-ring-two {
+  width: 510px;
+  height: 390px;
+  transform: translate(-50%, -50%) rotate(24deg);
+  border-color: rgba(255, 77, 90, 0.14);
+}
+
+.orb-visual .orb-orbital {
+  --delay: calc(var(--i) * -3.5556s);
+  --phase: calc(var(--i) * 40deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inset: auto;
+  width: 0;
+  height: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  display: block;
+  animation: orbOrbit 32s linear infinite;
+  animation-delay: var(--delay);
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 1.2s;
+}
+
+.orb-satellite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 78px;
+  margin: -39px 0 0 -48px;
+  transform: translateX(var(--orbit-radius));
+  animation: orbCounterOrbit 32s linear infinite;
+  animation-delay: var(--delay);
+}
+
+.orb-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid rgba(81, 162, 233, 0.35);
+  border-radius: 16px;
+  background: rgba(18, 18, 18, 0.88);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.orb-visual .orb-face img {
+  height: 34px;
+  width: auto;
+  max-width: 48px;
+  object-fit: contain;
+}
+
+.orb-visual .skills__item-name {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.orb-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #51a2e9;
+  box-shadow: 0 0 9px #51a2e9;
+  opacity: 0.55;
+  animation: orbParticleFloat 7s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orb-p1 { left: 8%; top: 22%; }
+.orb-p2 { left: 86%; top: 12%; animation-delay: -3s; background: #ff4d5a; box-shadow: 0 0 9px #ff4d5a; }
+.orb-p3 { left: 94%; top: 72%; animation-delay: -5s; }
+.orb-p4 { left: 12%; top: 84%; animation-delay: -1s; background: #ff4d5a; box-shadow: 0 0 9px #ff4d5a; }
+.orb-p5 { left: 46%; top: 4%; animation-delay: -4s; }
+.orb-p6 { left: 70%; top: 90%; animation-delay: -2s; background: #ff4d5a; box-shadow: 0 0 9px #ff4d5a; }
+
+.profile__blurb {
+  text-align: center;
+}
+
+@keyframes orbOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbCounterOrbit {
+  from { transform: translateX(var(--orbit-radius)) rotate(0deg); }
+  to { transform: translateX(var(--orbit-radius)) rotate(-360deg); }
+}
+
+@keyframes orbBrandFloat {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes orbParticleFloat {
+  50% { transform: translate(5px, -18px); opacity: 0.12; }
+}
+
+@media (max-width: 720px) {
+  .orb-visual {
+    --orbit-radius: 124px;
+    width: 420px;
+    height: 460px;
+    margin-bottom: 2rem;
+  }
+
+  .orb-stage {
+    width: 340px;
+    height: 340px;
+  }
+
+  .orb-emblem,
+  .orb-emblem .profilepic {
+    width: 148px;
+    height: 148px;
+  }
+
+  .orb-satellite {
+    width: 76px;
+    height: 64px;
+    margin: -32px 0 0 -38px;
+  }
+
+  .orb-visual .orb-face img {
+    height: 26px;
+  }
+
+  .orb-visual .skills__item-name {
+    font-size: 8px;
+  }
+
+  .orb-ring-one {
+    width: 300px;
+    height: 210px;
+  }
+
+  .orb-ring-two {
+    width: 340px;
+    height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-visual *,
+  .orb-visual *::before,
+  .orb-visual *::after {
+    animation: none !important;
+  }
+
+  .orb-visual .orb-orbital {
+    transform: rotate(var(--phase, 0deg));
+  }
+
+  .orb-satellite {
+    transform: translateX(var(--orbit-radius)) rotate(calc(-1 * var(--phase, 0deg)));
+  }
+}
